@@ -281,3 +281,145 @@ Salin folder project sebelumnya , lalu buat folder barang di dalam module dan is
 13. Risiko SQL injection dan peran prepared statement: SQL injection memungkinkan penyerang menyisipkan sintaks SQL berbahaya ke dalam input untuk memanipulasi query asli, mencuri data sensitif, hingga merusak atau menghapus tabel database. Prepared statement (prepare() dan bind_param()) memisahkan kerangka perintah SQL dari nilai inputnya sehingga karakter khusus dalam input pengguna murni diperlakukan sebagai data biasa dan tidak pernah dieksekusi sebagai kode query.
 
 14. Alur request browser hingga konten modul ditampilkan: Browser mengirim request URL ke server; Apache menerapkan aturan rewrite di .htaccess untuk mengarahkan request ke index.php; front controller index.php memuat class library, membaca path URL, dan mencocokkannya dengan whitelist $routes; index.php kemudian memuat template/header.php (serta sidebar.php), menjalankan file modul yang dipilih (yang memakai class Form dan Database), menutupnya dengan template/footer.php, lalu mengirim hasil akhir HTML ke browser.
+
+---
+
+# PRAKTIKUM PEMROGRAMAN WEB 11
+
+**Nama :** Aidi Syahdan Firdaus  
+**Nim :** 312510089  
+**Kelas :** I251A
+
+## Persiapan Praktikum
+
+**Nyalakan apache dan mysql di xampp**
+
+![Nyalakan apache dan mysql di xampp](assets/img/55-nyalakan-apache-dan-mysql-di-xampp.png)
+
+**Buat branch khusus praktikum 11**
+
+![Buat branch khusus praktikum 11](assets/img/56-buat-branch-khusus-praktikum-11.png)
+
+## Praktikum
+
+### Base struktur direktori
+
+![Base struktur direktori](assets/img/57-base-struktur-direktori.png)
+
+### Menambahkan password_hash dan role pada table users
+
+**Tambahkan password_hash dan role di table users sebelumnya**
+
+![Tambahkan password_hash dan role di table users sebelumnya](assets/img/58-tambahkan-password-hash-dan-role-di-table-users-sebelumnya.png)
+
+### Memperluas class database
+
+**Perluas class database (class/database.php)**
+
+![Perluas class database (class/database.php)](assets/img/59-perluas-class-database-class-database-php.png)
+
+### Class Auth
+
+**Isi class/auth.php**
+
+![Isi class/auth.php](assets/img/60-isi-class-auth-php.png)
+
+### Routing
+
+**Perbarui routing(index.php)**
+
+![Perbarui routing(index.php)](assets/img/61-perbarui-routing-index-php.png)
+
+### Dashboard
+
+**Isi module/dashboard/index.php**
+
+![Isi module/dashboard/index.php](assets/img/62-isi-module-dashboard-index-php.png)
+
+### Logout
+
+**Isi module/auth/logout.php**
+
+![Isi module/auth/logout.php](assets/img/63-isi-module-auth-logout-php.png)
+
+### Navigasi
+
+**Menyuasaikan navigasi template(template/sidebar.php)**
+
+![Menyuasaikan navigasi template(template/sidebar.php)](assets/img/64-menyesuaikan-navigasi-template-template-sidebar-php.png)
+
+## Pengujian
+
+**Register (http://localhost/Lab10Web/auth/register)**
+
+![Register](assets/img/65-register.png)
+
+**Login (http://localhost/Lab10Web/auth/login)**
+
+![Login](assets/img/66-login.png)
+
+**Dashboard (http://localhost/Lab10Web/dashboard/index)**
+
+![Dashboard](assets/img/67-dashboard.png)
+
+**Pengujian hash password**
+
+![Pengujian hash password](assets/img/68-pengujian-hash-password.png)
+
+## Pengayaan role
+
+**Buat folder admin di dalam folder module lalu buat file Kelola.php di dalamnya**
+
+![Buat folder admin di dalam folder module lalu buat file Kelola.php di dalamnya](assets/img/69-buat-folder-admin-dan-kelola-php.png)
+
+**Tambahkan di dalam array $routes**
+
+![Tambahkan di dalam array $routes](assets/img/70-tambahkan-admin-kelola-di-array-routes.png)
+
+**Menerapkan pembatasan hak akses**
+
+![Menerapkan pembatasan hak akses](assets/img/71-menerapkan-pembatasan-hak-akses.png)
+
+### Uji penolakan
+
+**Pertama login dengan akun yang role nya user**
+
+![Pertama login dengan akun yang role nya user](assets/img/72-pertama-login-dengan-akun-role-user.png)
+
+**Lalu buka Lab10Web/admin/kelola hasilnya akses akan di tolak**
+
+![Lalu buka Lab10Web/admin/kelola hasilnya akses akan di tolak](assets/img/73-buka-admin-kelola-akses-ditolak.png)
+
+**Buat akunnya terlebih dahulu**
+
+![Buat akunnya terlebih dahulu](assets/img/74-buat-akunnya-terlebih-dahulu.png)
+
+**Lalu set sebagai admin**
+
+![Lalu set sebagai admin](assets/img/75-lalu-set-sebagai-admin.png)
+
+**Login seperti tadi lalu masuk ke admin/kelola, hasilnya berhasil masuk**
+
+![Login seperti tadi lalu masuk ke admin/kelola, hasilnya berhasil masuk](assets/img/76-login-lalu-masuk-admin-kelola-berhasil.png)
+
+## Membuat halaman profil(nama, email, role dari session)
+
+**Buat folder baru dengan nama profil lalu di dalamnya buat folder index.php**
+
+![Buat folder baru dengan nama profil lalu di dalamnya buat folder index.php](assets/img/77-buat-folder-profil-dan-index-php.png)
+
+**Tambahkan di dalam array $routes**
+
+![Tambahkan di dalam array $routes](assets/img/78-tambahkan-profil-di-array-routes.png)
+
+**Tambahkan di dalam array $protectedRoutes**
+
+![Tambahkan di dalam array $protectedRoutes](assets/img/79-tambahkan-profil-di-protectedroutes.png)
+
+**Update navigasi (template/sidebar.php)**
+
+![Update navigasi (template/sidebar.php)](assets/img/80-update-navigasi-template-sidebar-php.png)
+
+**Hasil di browser**
+
+![Hasil di browser](assets/img/81-hasil-di-browser.png)
