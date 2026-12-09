@@ -423,3 +423,46 @@ Salin folder project sebelumnya , lalu buat folder barang di dalam module dan is
 **Hasil di browser**
 
 ![Hasil di browser](assets/img/81-hasil-di-browser.png)
+
+### Pertanyaan Pemahaman
+
+1. Perbedaan autentikasi dan otorisasiAutentikasi adalah proses memverifikasi identitas pengguna, misalnya dengan mencocokkan email dan password saat login. Otorisasi adalah proses menentukan hak akses pengguna setelah identitasnya terverifikasi, misalnya memastikan hanya pengguna yang sudah login yang boleh membuka dashboard dan hanya pengguna ber-role admin yang boleh mengakses halaman admin/kelola.
+
+2. Mengapa password tidak boleh disimpan sebagai teks biasa
+Jika database bocor atau diakses pihak yang tidak berwenang, seluruh password asli pengguna akan langsung terbaca dan mudah disalahgunakan. Risikonya semakin besar karena banyak pengguna memakai password yang sama di berbagai layanan lain. Oleh karena itu, password wajib diubah menjadi representasi hash satu arah sebelum disimpan.
+
+3. Perbedaan password_hash() dan password_verify()
+
+password_hash() digunakan saat registrasi (atau saat mengubah password) untuk mengubah password teks biasa menjadi string hash satu arah yang dilengkapi salt acak sebelum disimpan ke database.
+
+password_verify() digunakan saat login untuk mencocokkan password teks biasa yang diinput pengguna terhadap string password_hash yang tersimpan di database, lalu mengembalikan nilai true jika cocok atau false jika tidak.
+
+4. Fungsi session_start() dan mengapa dipanggil sebelum outputsession_start() berfungsi memulai sesi baru atau melanjutkan sesi PHP yang sudah aktif serta mengirimkan header HTTP berisi cookie session ID ke browser. Fungsi ini harus dipanggil sebelum ada HTML, teks, atau spasi yang dikirimkan ke browser karena header HTTP wajib dikirim lebih dulu sebelum body respons; jika dipanggil setelah output, PHP akan memunculkan error Headers already sent.
+
+5. Mengapa session_regenerate_id(true) dipanggil setelah login
+Pemanggilan session_regenerate_id(true) mengganti session ID lama dengan session ID baru yang acak sekaligus menghapus data sesi lama di server. Langkah ini mencegah serangan Session Fixation, yaitu kondisi ketika penyerang memanfaatkan session ID sebelum login untuk membajak sesi pengguna setelah berhasil masuk.
+
+6. Data yang layak disimpan ke session
+Data yang layak disimpan adalah informasi identitas minimum yang sering dibutuhkan selama sesi berlangsung, yaitu id, nama, email, dan role. Data sensitif seperti password asli maupun password_hash tidak boleh disimpan ke dalam $_SESSION.
+
+7. Mengapa route dashboard harus diperiksa di sisi server
+Pengguna dapat mengetik langsung URL /dashboard/index di address bar browser atau memanipulasi permintaan HTTP dari sisi klien. Pemeriksaan di sisi server (Auth::requireLogin()) menjamin bahwa siapa pun yang tidak memiliki sesi login valid tetap ditolak dan langsung diarahkan ke halaman login.
+
+8. Perbedaan menyembunyikan menu dan membatasi akses routeMenyembunyikan menu (seperti pada template/sidebar.php) hanya mengatur tampilan antarmuka agar tautan tidak terlihat di layar, tetapi halaman tetap bisa diakses jika pengguna mengetahui URL-nya. Membatasi akses route di sisi server (pada router index.php dan class Auth) adalah kontrol keamanan yang sesungguhnya karena server memblokir akses langsung melalui redirect ke halaman login atau status 403 Forbidden.
+
+9. Mengapa role tidak boleh dipilih bebas saat registrasi publik
+Jika form registrasi menyediakan pilihan role secara bebas, siapa pun dapat mendaftar langsung sebagai admin dan mengambil alih hak akses administratif (privilege escalation). Pada registrasi publik, role harus ditetapkan otomatis di sisi server sebagai 'user', sedangkan penetapan role 'admin' hanya boleh dilakukan oleh pengelola sistem melalui database atau panel admin.
+
+10. Alur login hingga dashboard ditampilkan
+
+Browser mengirim email dan password melalui form POST ke route /auth/login.
+
+Front controller (index.php) memanggil session_start(), memuat class yang dibutuhkan, lalu meneruskan request ke module/auth/login.php.
+
+Server mencari akun berdasarkan email di database menggunakan prepared statement (findUserByEmail()).
+
+Jika akun ditemukan, password_verify() memeriksa kecocokan password input terhadap password_hash di database.
+
+Jika valid, server menjalankan session_regenerate_id(true), menyimpan id, nama, email, dan role ke $_SESSION["user"], lalu melakukan redirect ke /dashboard/index.
+
+Browser meminta /dashboard/index, router memeriksa status login lewat Auth::requireLogin(), dan karena session aktif, module/dashboard/index.php merender halaman dashboard dengan data pengguna yang diamankan menggunakan htmlspecialchars().
