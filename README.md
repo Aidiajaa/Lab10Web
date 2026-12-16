@@ -423,3 +423,165 @@ Salin folder project sebelumnya , lalu buat folder barang di dalam module dan is
 **Hasil di browser**
 
 ![Hasil di browser](assets/img/81-hasil-di-browser.png)
+
+---
+
+# PRAKTIKUM PEMROGRAMAN WEB 12
+
+**Nama :** Aidi Syahdan Firdaus  
+**Nim :** 312510089  
+**Kelas :** I251A
+
+## Persiapan Praktikum
+
+**Nyalakan web server dan mysql di xampp**
+
+![Nyalakan web server dan mysql di xampp](assets/img/82-nyalakan-web-server-dan-mysql-di-xampp.png)
+
+**Buat table artikel di database latihan1**
+
+![Buat table artikel di database latihan1](assets/img/83-buat-table-artikel-di-database-latihan1.png)
+
+## Praktikum
+
+### Membuat endpoint GET
+
+**Membuat endpoint get (api/artikel.php)**
+
+![Membuat endpoint get (api/artikel.php)](assets/img/84-membuat-endpoint-get-api-artikel-php.png)
+
+**Tambahkan function baru di class database**
+
+![Tambahkan function baru di class database](assets/img/85-tambahkan-function-baru-di-class-database.png)
+
+**Pengujian endpoint**
+
+![Pengujian endpoint](assets/img/86-pengujian-endpoint.png)
+
+### Mengambil data dengan fetch
+
+**assets/js/artikel-api.js**
+
+![assets/js/artikel-api.js](assets/img/87-assets-js-artikel-api-js.png)
+
+**Buat halaman pemanggil api (module/artikel/api-demo.php)**
+
+![Buat halaman pemanggil api (module/artikel/api-demo.php)](assets/img/88-buat-halaman-pemanggil-api-api-demo-php.png)
+
+**Tambahkan di array $routes (index.php)**
+
+![Tambahkan di array $routes (index.php)](assets/img/89-tambahkan-di-array-routes-index-php.png)
+
+**Pengujian halaman pemanggilnya**
+
+![Pengujian halaman pemanggilnya](assets/img/90-pengujian-halaman-pemanggilnya.png)
+
+### Mengirim data dengan POST
+
+**Perbarui api/artikel.php**
+
+![Perbarui api/artikel.php](assets/img/91-perbarui-api-artikel-php.png)
+
+**Tambahkan method baru di class database**
+
+![Tambahkan method baru di class database](assets/img/92-tambahkan-method-baru-di-class-database.png)
+
+### Mengirim form dengan fetch
+
+**Perbarui api-demo.php**
+
+![Perbarui api-demo.php](assets/img/93-perbarui-api-demo-php.png)
+
+**Perbarui artikel-api.js**
+
+![Perbarui artikel-api.js](assets/img/94-perbarui-artikel-api-js.png)
+
+### Pengujian form post
+
+**Ketika belum login**
+
+![Ketika belum login](assets/img/95-ketika-belum-login.png)
+
+**Ketika sudah login**
+
+![Ketika sudah login](assets/img/96-ketika-sudah-login.png)
+
+## Pengayaan put/patch dan delete
+
+**Tambahkan kedua function ini di class database**
+
+![Tambahkan kedua function ini di class database](assets/img/97-tambahkan-function-update-dan-delete-di-class-database.png)
+
+**Tambahkan blok put/patch dan delete di api/artikel.php**
+
+![Tambahkan blok put/patch dan delete di api/artikel.php](assets/img/98-tambahkan-blok-put-patch-dan-delete-di-api-artikel-php.png)
+
+**Perbarui api-demo.php**
+
+![Perbarui api-demo.php](assets/img/99-perbarui-api-demo-php.png)
+
+**Perbarui artikel-api.js**
+
+![Perbarui artikel-api.js](assets/img/100-perbarui-artikel-api-js.png)
+
+![Perbarui artikel-api.js (lanjutan)](assets/img/101-lanjutan-artikel-api-js.png)
+
+## Pengujian API
+
+**Get endpoint artikel**
+
+![Get endpoint artikel](assets/img/102-get-endpoint-artikel.png)
+
+**Get saat table kosong**
+
+![Get saat table kosong](assets/img/103-get-saat-table-kosong.png)
+
+**Post tanpa judul**
+
+![Post tanpa judul](assets/img/104-post-tanpa-judul.png)
+
+**Post tanpa login**
+
+![Post tanpa login](assets/img/95-ketika-belum-login.png)
+
+**Post valid setelah login**
+
+![Post valid setelah login](assets/img/96-ketika-sudah-login.png)
+
+**Method tidak didukung**
+
+![Method tidak didukung](assets/img/105-method-tidak-didukung.png)
+
+**Database tidak tersedia**
+
+![Database tidak tersedia](assets/img/106-database-tidak-tersedia.png)
+
+**Fetch gagal jaringan**
+
+![Fetch gagal jaringan](assets/img/107-fetch-gagal-jaringan.png)
+
+**Data berisi karakter html**
+
+![Data berisi karakter html](assets/img/108-data-berisi-karakter-html.png)
+
+## Pertanyaan Pemahaman
+
+1. Apa perbedaan API dan REST API? API adalah antarmuka komunikasi antarperangkat lunak secara umum, sedangkan REST API adalah gaya perancangan API berbasis web yang memanfaatkan standar protokol HTTP (method, URL resource, dan kode status) serta umumnya bertukar data dalam format JSON.
+
+2. Apa fungsi endpoint? Endpoint berfungsi sebagai alamat URL spesifik pada server (misalnya /api/artikel) yang menjadi titik masuk bagi client untuk mengirim request dan menerima response atas suatu resource.
+
+3. Jelaskan perbedaan GET, POST, PUT/PATCH, dan DELETE. GET digunakan untuk membaca atau mengambil data, POST untuk menambahkan data baru, PUT untuk mengganti seluruh isi resource yang ada, PATCH untuk memperbarui sebagian data, dan DELETE untuk menghapus data.
+
+4. Mengapa API sering menggunakan JSON? JSON memiliki ukuran teks yang ringan, mudah dibaca manusia, didukung secara bawaan oleh JavaScript di browser, serta mudah diolah oleh hampir semua bahasa backend seperti json_encode() dan json_decode() di PHP.
+
+5. Apa perbedaan request body JSON dengan form-urlencoded? form-urlencoded mengirim data sebagai pasangan key=value yang dipisahkan karakter & (langsung terbaca di $_POST PHP), sedangkan JSON mengirim teks objek atau array terstruktur yang di PHP harus dibaca lewat php://input lalu di-decode.
+
+6. Mengapa response.ok perlu diperiksa sebelum memproses Fetch? Karena fetch() hanya melempar error saat jaringan terputus dan tidak otomatis gagal pada status HTTP 400, 401, 404, atau 500, sehingga response.ok (status 200–299) perlu dicek untuk menangani respons gagal dari server.
+
+7. Apa fungsi JSON.stringify() dan response.json()? JSON.stringify() mengubah objek JavaScript menjadi string JSON untuk dikirim pada body request, sedangkan response.json() membaca dan mem-parsing respons JSON dari server kembali menjadi objek JavaScript.
+
+8. Mengapa POST harus divalidasi di server? Validasi di frontend (HTML/JavaScript) hanya membantu kenyamanan pengguna dan mudah dilewati lewat DevTools atau Postman, sehingga server wajib memvalidasi ulang demi keamanan dan integritas data.
+
+9. Mengapa API berbasis session cookie perlu mempertimbangkan CSRF? Karena browser otomatis menyertakan session cookie pada setiap request ke domain tujuan—termasuk jika dipicu secara diam-diam oleh situs berbahaya saat pengguna masih login—sehingga perlu perlindungan agar sesi tidak disalahgunakan.
+
+10. Apa perbedaan status 401, 403, 404, dan 500? Status 401 Unauthorized berarti pengguna belum terautentikasi (belum login), 403 Forbidden berarti sudah login tetapi tidak memiliki hak akses, 404 Not Found berarti endpoint atau data tidak ditemukan, dan 500 Internal Server Error menandakan kegagalan tak terduga di sisi server.
