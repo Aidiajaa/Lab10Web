@@ -122,5 +122,54 @@ class Database
         $stmt->bind_param("ssss", $nama, $email, $passwordHash, $role);
         return $stmt->execute();
     }
+
+    public function getAllArticles()
+    {
+        $sql = "SELECT id, judul, isi FROM artikel ORDER BY id DESC";
+        $result = $this->conn->query($sql);
+        $data = [];
+        if ($result) {
+            while ($row = $result->fetch_assoc()) {
+                $data[] = $row;
+            }
+        }
+        return $data;
+    }
+
+    public function insertArticle($judul, $isi)
+    {
+        $stmt = $this->conn->prepare("INSERT INTO artikel (judul, isi) VALUES (?, ?)");
+        if (!$stmt) {
+            return false;
+        }
+        $stmt->bind_param("ss", $judul, $isi);
+        if ($stmt->execute()) {
+            $insertId = $stmt->insert_id;
+            $stmt->close();
+            return $insertId;
+        }
+        $stmt->close();
+        return false;
+    }
+
+    public function updateArticle($id, $judul, $isi)
+    {
+        $stmt = $this->conn->prepare("UPDATE artikel SET judul = ?, isi = ? WHERE id = ?");
+        $stmt->bind_param("ssi", $judul, $isi, $id);
+        $stmt->execute();
+        $affected = $stmt->affected_rows;
+        $stmt->close();
+        return $affected;
+    }
+
+    public function deleteArticle($id)
+    {
+        $stmt = $this->conn->prepare("DELETE FROM artikel WHERE id = ?");
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+        $affected = $stmt->affected_rows;
+        $stmt->close();
+        return $affected;
+    }
 }
 ?>

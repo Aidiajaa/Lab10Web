@@ -27,6 +27,7 @@ $routes = [
     "dashboard/index" => __DIR__ . "/module/dashboard/index.php",
     "admin/kelola"    => __DIR__ . "/module/admin/kelola.php",
     "profil/index"    => __DIR__ . "/module/profil/index.php",
+    "artikel/api-demo" => __DIR__ . "/module/artikel/api-demo.php",
 ];
 
 $protectedRoutes = [
