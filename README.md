@@ -67,7 +67,7 @@ Lab10Web/
 ├── .htaccess                  # Konfigurasi RewriteBase /Lab10Web/
 ├── config.php                 # Konfigurasi database (latihan1)
 └── index.php                  # Router utama & proteksi sesi/role
-
+```
 # PRAKTIKUM PEMROGRAMAN WEB 10
 
 **Nama :** Aidi Syahdan Firdaus  
