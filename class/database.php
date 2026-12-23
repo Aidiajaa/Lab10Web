@@ -171,5 +171,41 @@ class Database
         $stmt->close();
         return $affected;
     }
+
+    public function countArticles($keyword = '')
+    {
+        $like = '%' . $keyword . '%';
+        $sql = "SELECT COUNT(*) AS total FROM artikel WHERE judul LIKE ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $like);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $total = (int) $result->fetch_assoc()['total'];
+        $stmt->close();
+
+        return $total;
+    }
+
+    public function getArticlesPaginated($keyword = '', $limit = 10, $offset = 0)
+    {
+        $like = '%' . $keyword . '%';
+        $sql = "SELECT id, judul, isi
+                FROM artikel
+                WHERE judul LIKE ?
+                ORDER BY id DESC
+                LIMIT ? OFFSET ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("sii", $like, $limit, $offset);
+        $stmt->execute();
+        $result = $stmt->get_result();
+
+        $items = [];
+        while ($row = $result->fetch_assoc()) {
+            $items[] = $row;
+        }
+        $stmt->close();
+
+        return $items;
+    }
 }
 ?>

@@ -1,3 +1,73 @@
+# Praktikum 13: Testing, Debugging, Evaluasi Performa, dan Usability
+
+Repository ini merupakan lanjutan proyek **Lab10Web** dari Praktikum 10–12 (struktur OOP & routing, autentikasi/sesi, serta REST API JSON & Fetch/AJAX) dengan fokus pada pengujian kualitas aplikasi, evaluasi performa, pertanyaan refleksi, dan penambahan fitur **Pagination & Pencarian Data berbasis AJAX**.
+
+## Identitas Mahasiswa
+* **Nama:** Aidi Syahdan Firdaus
+* **NIM:** 312510089
+* **Kelas:** I251A
+* **Mata Kuliah:** Pemrograman Web
+* **Program Studi:** S1 Teknik Informatika — Universitas Pelita Bangsa
+
+## Laporan Praktikum
+Dokumentasi lengkap hasil pengujian, evaluasi performa, jawaban pertanyaan refleksi, dan bukti pengujian materi tambahan dapat dilihat pada Google Drive berikut:
+
+* **Laporan PDF:** [PRAKTIKUM 13_AIDI_312510089.pdf](https://drive.google.com/file/d/1LEh0c1R4XNN-AdDyhWbnwsP39Zj71tfz/view?usp=sharing)
+
+## Cakupan Praktikum 13
+
+### 1. Pengujian Fungsional (Test Case)
+Pengujian dijalankan pada lingkungan lokal menggunakan Apache dan MySQL/MariaDB di XAMPP dengan 10 skenario utama:
+* Login valid
+* Login tidak valid
+* Akses tanpa sesi (pengalihan otomatis dari `dashboard/index` ke halaman login)
+* Logout (sesi berakhir dan diarahkan kembali ke halaman login)
+* Validasi form
+* Create data
+* Update data
+* Delete data
+* Pemanggilan API berhasil
+* Penanganan API gagal
+
+### 2. Evaluasi Performa & Refleksi
+* Evaluasi performa dilakukan pada halaman **Login** dan halaman **Artikel**.
+* Pembahasan 7 pertanyaan pemahaman/refleksi terkait pengujian fungsional vs nonfungsional, expected vs actual result, debugging frontend/backend/database/API, keamanan pesan error di produksi, indikator performa, evaluasi usability, dan *regression testing*.
+
+### 3. Materi Tambahan: Pagination & Pencarian AJAX
+Implementasi pagination sisi server (`LIMIT` & `OFFSET`, 10 data per halaman) dan pencarian asynchronous menggunakan **Fetch API** dengan jeda *debounce* pada modul artikel:
+* Pembuatan endpoint pagination dan pencarian (`api/artikel-list.php`)
+* Penyiapan halaman daftar artikel dan input pencarian (`module/artikel/index.php`)
+* Pembuatan logika Fetch API dan debounce (`assets/js/artikel-list.js`)
+
+Skenario pengujian fitur yang dicakup:
+* Halaman pertama (10 data)
+* Halaman berikutnya
+* Halaman sebelumnya
+* Pencarian cocok
+* Pencarian tidak cocok
+* Kata kunci kosong
+* Request gagal
+
+## Struktur File Utama
+```text
+Lab10Web/
+├── api/
+│   ├── artikel.php            # Endpoint REST API CRUD artikel
+│   └── artikel-list.php       # Endpoint pagination & pencarian AJAX
+├── assets/
+│   └── js/
+│       ├── artikel-api.js     # Fetch API CRUD (halaman api-demo)
+│       └── artikel-list.js    # Fetch API, pagination & debounce
+├── class/
+│   └── Database.php           # Koneksi dan query database
+├── module/
+│   └── artikel/
+│       ├── index.php          # Halaman daftar artikel (pagination & pencarian)
+│       └── api-demo.php       # Halaman demo CRUD artikel berbasis Fetch API
+├── .htaccess                  # Konfigurasi RewriteBase /Lab10Web/
+├── config.php                 # Konfigurasi database (latihan1)
+└── index.php                  # Router utama & proteksi sesi/role
+
 # PRAKTIKUM PEMROGRAMAN WEB 10
 
 **Nama :** Aidi Syahdan Firdaus  
